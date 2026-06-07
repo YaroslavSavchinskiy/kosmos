@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hello-text-index">
+    <h1>Астрономическая база данных</h1>
+    <p>Добро пожаловать! Здесь вы найдете информацию о космических объектах 
+и их первооткрывателях.</p>
+</div>
+<div class="counter-index">
+    <h2>В базе данных:</h2>
+    <p>Созвездий: {{constellations_count}}</p>
+    <p>Звёзд: {{stars_count}}</p>
+    <p>Планет: {{planets_count}}</p>
+    <p>Спутников: {{moons_count}}</p>
+    <p>Астрономов: {{astronomers_count}}</p>
+</div>
+<div class="add-planets-index">
+    <h2>Последние добавленные планеты</h2>
+    {% for planets in add_planets_index %}
+    <p>{{planets.name}} - {{planets.notes}}</p>
+    {% endfor %}
+    <a href="{% url 'planets' %}">Смотреть все планеты</a>
+</div>
+<div class="astronom">
+    <h2>Астроном дня</h2>
+    <p>{{random_astronomer.name}} - {{random_astronomer.known_for}}</p>
+</div>
+<div class="razdel">
+    <h1>Разделы</h1>
+    <div class="razdel-index">
+        <a href="{% url 'constellations' %}">Созвездия</a>
+        <a href="{% url 'stars' %}">Звезды</a>
+        <a href="{% url 'planets' %}">Планеты</a>
+        <a href="{% url 'moons' %}">Спутники</a>
+        <a href="{% url 'astronomers' %}">Астрономы</a>
+    </div>
+</div>
+{% endblock %}

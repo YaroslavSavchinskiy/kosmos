@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link type="text/css" href="{% static 'kosmos_app/css/base.css' %}" rel="stylesheet">
+    <link type="text/css" href="{% static 'kosmos_app/css/index.css' %}" rel="stylesheet">
+    <link type="text/css" href="{% static 'kosmos_app/css/astronomers.css' %}" rel="stylesheet">
+    <title>{{title}}</title>
+</head>
+<body>
+    <header>
+        <div id="logo">
+            <a href="#" id="logo-text">AstroGuide</a>
+        </div>
+        <div id="nav">
+            <a href="{% url 'index' %}">Главная</a>
+            <a href="{% url 'constellations' %}">Созвездия</a>
+            <a href="{% url 'stars' %}">Звёзды</a>
+            <a href="{% url 'planets' %}">Планеты</a>
+            <a href="{% url 'moons' %}">Спутники</a>
+            <a href="{% url 'astronomers' %}">Астрономы</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'add_star_request' %}"> Предложить звезду</a>
+                <a href="{% url 'my_requests' %}">📋 Мои заявки</a>
+                <a href="{% url 'notifications' %}">🔔 Уведомления</a>
+                <a href="{% url 'logout' %}" class="auth-link">Выйти</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="auth-link">Войти</a>
+                <a href="{% url 'register' %}" class="auth-link">Регистрация</a>
+            {% endif %}
+            {% if user.is_authenticated and user.is_staff %}
+    <a href="{% url 'moderation_panel' %}" style="background: #ff6600; color: #fff;">👑 Модерация</a>
+{% endif %}
+        </div>
+    </header>
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <main>{% block content %}{% endblock %}</main>
+    <footer>
+        <p>&copy;2026. Все права защищены.</p>
+    </footer>
+</body>
+</html>

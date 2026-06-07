@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>🔔 Уведомления</h1>
+
+<div class="notifications-list">
+    {% for notif in notifications %}
+    <div class="notification-item">
+        <div class="notification-title">{{ notif.title }}</div>
+        <div class="notification-message">{{ notif.message }}</div>
+        <div class="notification-date">{{ notif.created_at|date:"d.m.Y H:i" }}</div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <div class="empty-state-icon">🔔</div>
+        <p>У вас нет уведомлений</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% if notifications.has_other_pages %}
+<div class="pagination">
+    {% if notifications.has_previous %}
+        <a href="?page=1">« Первая</a>
+        <a href="?page={{ notifications.previous_page_number }}">‹ Назад</a>
+    {% endif %}
+    
+    <span class="current">Страница {{ notifications.number }} из {{ notifications.paginator.num_pages }}</span>
+    
+    {% if notifications.has_next %}
+        <a href="?page={{ notifications.next_page_number }}">Вперед ›</a>
+        <a href="?page={{ notifications.paginator.num_pages }}">Последняя »</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

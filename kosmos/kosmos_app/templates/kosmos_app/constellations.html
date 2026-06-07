@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hello-text-constellations">
+    <h1>Созвездия</h1>
+    <p>88 официальных созвездий, признанных Международным астрономическим союзом</p>
+</div>
+
+<div class="cart-all-constellations">
+    {% for const in constellation %}
+    <div class="cart-constellations">
+        <h3>{{const.name}}</h3>
+        <p><strong>Аббревиатура:</strong> {{const.abbreviation}}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

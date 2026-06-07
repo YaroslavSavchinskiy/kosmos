@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>👑 Панель модерации</h1>
+
+<div class="moderation-stats">
+    <div class="stat-card">
+        <div class="stat-number">{{ pending_count }}</div>
+        <div class="stat-label">⏳ На модерации</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ approved_count }}</div>
+        <div class="stat-label">✅ Одобрено</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ rejected_count }}</div>
+        <div class="stat-label">❌ Отклонено</div>
+    </div>
+</div>
+
+<h2>Заявки на рассмотрение ({{ pending_count }})</h2>
+
+<div class="requests-list">
+    {% for req in pending_requests %}
+    <div class="request-card">
+        <h3>
+            {% if req.object_type == 'star' %}⭐
+            {% elif req.object_type == 'planet' %}🪐
+            {% endif %}
+            {{ req.data.name }}
+        </h3>
+        
+        <p><strong>Тип:</strong> 
+            {% if req.object_type == 'star' %}Звезда
+            {% elif req.object_type == 'planet' %}Планета
+            {% endif %}
+        </p>
+        
+        <p><strong>👤 Предложил:</strong> {{ req.proposed_by.username }}</p>
+        <p><strong>📅 Дата:</strong> {{ req.created_at|date:"d.m.Y H:i" }}</p>
+        
+        <details class="request-details">
+            <summary>📋 Посмотреть данные</summary>
+            <ul>
+                {% for key, value in req.data.items %}
+                <li><strong>{{ key }}:</strong> {{ value }}</li>
+                {% endfor %}
+            </ul>
+        </details>
+        
+        <a href="{% url 'moderate_request' req.id %}" class="auth-btn">🔍 Рассмотреть</a>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <div class="empty-state-icon">✅</div>
+        <p>Нет заявок на модерации</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

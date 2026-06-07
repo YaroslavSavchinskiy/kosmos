@@ -1,0 +1,48 @@
+/* ИСПРАВЛЕНИЕ ДЛЯ АСТРОНОМОВ */
+.cart-all-astronomers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    padding: 1.5rem 0;
+}
+
+.cart-astronomers {
+    background: linear-gradient(135deg, #1a2c42, #0e1a2a);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid #4a6a8a;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.cart-astronomers:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(100, 150, 255, 0.4);
+    border-color: #8ab0ff;
+}
+
+.cart-astronomers h3 {
+    font-size: 1.8rem;
+    color: #d0e4ff;
+    margin-bottom: 1.2rem;
+    text-align: center;
+    border-bottom: 2px solid #4a6a8a;
+    padding-bottom: 0.8rem;
+}
+
+.cart-astronomers p {
+    margin: 0.5rem 0;
+    color: #b0c8e0;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    border-left: 3px solid #6a8ab0;
+}
+
+.cart-astronomers p strong {
+    color: #aaccff;
+    margin-right: 0.5rem;
+}

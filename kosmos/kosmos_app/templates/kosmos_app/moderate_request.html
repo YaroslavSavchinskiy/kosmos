@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <h1>Модерация заявки #{{ request.id }}</h1>
+    
+    <div class="request-card">
+        <h3>
+            {% if request.object_type == 'star' %}⭐
+            {% elif request.object_type == 'planet' %}🪐
+            {% endif %}
+            {{ request.data.name }}
+        </h3>
+        
+        <p><strong>Тип:</strong> 
+            {% if request.object_type == 'star' %}Звезда
+            {% elif request.object_type == 'planet' %}Планета
+            {% endif %}
+        </p>
+        
+        <p><strong>👤 Предложил:</strong> {{ request.proposed_by.username }}</p>
+        <p><strong>📅 Дата создания:</strong> {{ request.created_at|date:"d.m.Y H:i" }}</p>
+        
+        <div class="request-details">
+            <h4>📋 Данные объекта:</h4>
+            <ul>
+                {% for key, value in request.data.items %}
+                <li><strong>{{ key }}:</strong> {{ value }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>⚡ Действие:</label>
+            <select name="action" class="form-input" required>
+                <option value="approve">✅ Одобрить</option>
+                <option value="reject">❌ Отклонить</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>📝 Комментарий (причина отклонения):</label>
+            <textarea name="comment" class="form-input" rows="3" placeholder="Укажите причину, если отклоняете..."></textarea>
+        </div>
+        
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit" class="auth-btn">✅ Подтвердить</button>
+            <a href="{% url 'moderation_panel' %}" class="auth-btn" style="background: #333;">↩️ Назад</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

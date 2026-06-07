@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hello-text-planets">
+    <h1>Планеты</h1>
+</div>
+<div class="cart-all-planets">
+    {% for planet in planets %}
+    <div class="cart-planets">
+        <h3>{{planet.name}}</h3>
+        <p>{{planet.type}}</p>
+        <p>{{planet.mass.earth}}</p>
+        <p>{{planet.discovery_year}}</p>
+        <p>{{planet.notes}}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hello-text-stars">
+    <h1>Звёзды</h1>
+</div>
+<div class="cart-all-stars">
+    {% for star in stars %}
+    <div class="cart-stars">
+        <h3>{{star.name}}</h3>
+        <p>{{star.type}}</p>
+        <p>{{star.magnitude}}</p>
+        <p>{{star.distance_ly}}</p>
+        <p>{{star.notes}}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

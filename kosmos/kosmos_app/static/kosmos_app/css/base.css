@@ -1,0 +1,392 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0f1e 0%, #1a1f2f 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Шапка и навигация */
+header {
+    background: rgba(10, 20, 40, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #3a4a6a;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#logo-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-decoration: none;
+    background: linear-gradient(135deg, #fff 0%, #aaccff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(100, 150, 255, 0.5);
+    white-space: nowrap;
+}
+
+#nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#nav a {
+    color: #c0d0f0;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+#nav a:hover {
+    color: #fff;
+    background: rgba(60, 100, 200, 0.3);
+    box-shadow: 0 0 15px rgba(70, 130, 255, 0.5);
+}
+
+
+
+#nav .auth-link {
+    background: linear-gradient(135deg, #2a3f5a, #1a2a40);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    border: 1px solid #5a7a9a;
+}
+
+#nav .auth-link:hover {
+    background: linear-gradient(135deg, #3a5a7a, #2a3f5a);
+}
+main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+footer {
+    background: #0a1220;
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 1px solid #2a3a50;
+    color: #8a9ab0;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff, #aaccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(100, 150, 255, 0.3);
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #d0e0ff;
+    border-bottom: 2px solid #3a4a6a;
+    padding-bottom: 0.5rem;
+}
+
+/* Общие стили для всех карточек (кроме астрономов) */
+.cart-all-stars,
+.cart-all-planets,
+.cart-all-moons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+.cart-stars,
+.cart-planets,
+.cart-moons {
+    background: rgba(20, 30, 45, 0.8);
+    backdrop-filter: blur(5px);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid #3a4f6a;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cart-stars::before,
+.cart-planets::before,
+.cart-moons::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6a8aff, #aaccff, #6a8aff);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.cart-stars:hover::before,
+.cart-planets:hover::before,
+.cart-moons:hover::before {
+    transform: translateX(100%);
+}
+
+.cart-stars:hover,
+.cart-planets:hover,
+.cart-moons:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(70, 130, 200, 0.3);
+    border-color: #6a8aff;
+}
+
+.cart-stars h3,
+.cart-planets h3,
+.cart-moons h3 {
+    font-size: 1.5rem;
+    color: #aaccff;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #3a4f6a;
+    padding-bottom: 0.5rem;
+}
+
+.cart-stars p,
+.cart-planets p,
+.cart-moons p {
+    color: #b0c4de;
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* ИСПРАВЛЕННЫЕ СТИЛИ ДЛЯ СОЗВЕЗДИЙ */
+.cart-all-constellations {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+.cart-constellations {
+    background: rgba(20, 30, 45, 0.8);
+    backdrop-filter: blur(5px);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid #3a4f6a;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-constellations::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6a8aff, #aaccff, #6a8aff);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.cart-constellations:hover::before {
+    transform: translateX(100%);
+}
+
+.cart-constellations:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(70, 130, 200, 0.3);
+    border-color: #6a8aff;
+}
+
+.cart-constellations h3 {
+    font-size: 1.6rem;
+    color: #aaccff;
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid #3a4f6a;
+    padding-bottom: 0.5rem;
+    text-align: center;
+}
+
+.cart-constellations p {
+    color: #b0c4de;
+    margin: 0.3rem 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.cart-constellations p strong {
+    color: #d0e0ff;
+}
+
+/* Плавность для всех карточек */
+.cart-constellations,
+.cart-stars,
+.cart-planets,
+.cart-moons,
+.cart-astronomers {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hello-text-constellations,
+.hello-text-stars,
+.hello-text-planets,
+.hello-text-moons,
+.hello-text-astronomers {
+    text-align: center;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    background: rgba(10, 20, 35, 0.5);
+    border-radius: 20px;
+    border: 1px solid #3a4f6a;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { opacity: 0.3; }
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background: radial-gradient(2px 2px at 10px 10px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 20px 30px, #aaccff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 80px 20px, #aaccff, rgba(0,0,0,0));
+    background-size: 200px 200px;
+    background-repeat: repeat;
+    opacity: 0.3;
+    z-index: -1;
+    animation: twinkle 5s infinite;
+}
+
+/* Стили для авторизации */
+.auth-container {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: rgba(20, 30, 45, 0.9);
+    border-radius: 20px;
+    border: 1px solid #3a4f6a;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    color: #aaccff;
+}
+
+.form-input {
+    padding: 0.8rem 1rem;
+    background: rgba(10, 20, 35, 0.8);
+    border: 1px solid #4a6a8a;
+    border-radius: 10px;
+    color: #fff;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #6a8aff;
+}
+
+.auth-btn {
+    padding: 1rem;
+    background: linear-gradient(135deg, #2a3f5a, #1a2a40);
+    color: #fff;
+    border: 1px solid #5a7a9a;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.auth-btn:hover {
+    background: linear-gradient(135deg, #3a5a7a, #2a3f5a);
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.auth-link a {
+    color: #aaccff;
+    text-decoration: none;
+}
+
+.user-greeting {
+    color: #aaccff;
+    margin-left: 2rem;
+    padding: 0.5rem 1rem;
+    border-left: 2px solid #3a4a6a;
+}
+
+.messages {
+    max-width: 1400px;
+    margin: 1rem auto;
+    padding: 0 2rem;
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.alert-success {
+    background: rgba(40, 80, 60, 0.9);
+    border: 1px solid #6a9a7a;
+    color: #d0ffd0;
+}
+
+.alert-error {
+    background: rgba(80, 40, 40, 0.9);
+    border: 1px solid #9a6a6a;
+    color: #ffd0d0;
+}
+
+#nav .auth-link {
+    background: linear-gradient(135deg, #2a3f5a, #1a2a40);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: 1px solid #5a7a9a;
+}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Мои заявки</h1>
+
+<div class="requests-list">
+    {% for req in requests %}
+    <div class="request-card">
+        <h3>
+            {% if req.object_type == 'star' %}⭐
+            {% elif req.object_type == 'planet' %}🪐
+            {% endif %}
+            {{ req.data.name }}
+        </h3>
+        
+        <p><strong>Тип:</strong> 
+            {% if req.object_type == 'star' %}Звезда
+            {% elif req.object_type == 'planet' %}Планета
+            {% endif %}
+        </p>
+        
+        <div class="request-status 
+            {% if req.status == 'pending' %}status-pending
+            {% elif req.status == 'approved' %}status-approved
+            {% else %}status-rejected{% endif %}">
+            {% if req.status == 'pending' %}⏳ На модерации
+            {% elif req.status == 'approved' %}✅ Одобрено
+            {% else %}❌ Отклонено{% endif %}
+        </div>
+        
+        <div class="request-date">
+            📅 Отправлено: {{ req.created_at|date:"d.m.Y H:i" }}
+        </div>
+        
+        {% if req.reviewed_at %}
+        <div class="request-date">
+            👁️ Рассмотрено: {{ req.reviewed_at|date:"d.m.Y H:i" }}
+        </div>
+        {% endif %}
+        
+        {% if req.comment %}
+        <div class="request-comment">
+            <strong>📝 Причина:</strong> {{ req.comment }}
+        </div>
+        {% endif %}
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <div class="empty-state-icon">📋</div>
+        <p>У вас пока нет заявок</p>
+        <a href="{% url 'add_star_request' %}" class="auth-btn">➕ Предложить звезду</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% if requests.has_other_pages %}
+<div class="pagination">
+    {% if requests.has_previous %}
+        <a href="?page=1">« Первая</a>
+        <a href="?page={{ requests.previous_page_number }}">‹ Назад</a>
+    {% endif %}
+    
+    <span class="current">Страница {{ requests.number }} из {{ requests.paginator.num_pages }}</span>
+    
+    {% if requests.has_next %}
+        <a href="?page={{ requests.next_page_number }}">Вперед ›</a>
+        <a href="?page={{ requests.paginator.num_pages }}">Последняя »</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hello-text-moons">
+    <h1>Спутники</h1>
+</div>
+<div class="cart-all-moons">
+    {% for moon in moons %}
+    <div class="cart-moons">
+        <h3>{{moon.name}}</h3>
+        <p>{{moon.diameter_km}}</p>
+        <p>{{moon.discovery_year}}</p>
+        <p>{{moon.discovered_by}}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
